@@ -46,6 +46,11 @@ async def chat_tab():
     # Initialize chat history in session state if not present
     if "messages" not in st.session_state:
         st.session_state.messages = []
+    
+    # Add a clear conversation button
+    if st.button("Clear Conversation"):
+        st.session_state.messages = []
+        st.rerun()
 
     # Display chat messages from history on app rerun
     for message in st.session_state.messages:
@@ -69,10 +74,13 @@ async def chat_tab():
         response_content = ""
         with st.chat_message("assistant"):
             message_placeholder = st.empty()  # Placeholder for updating the message
-            # Run the async generator to fetch responses
-            async for chunk in run_agent_with_streaming(user_input):
-                response_content += chunk
-                # Update the placeholder with the current response content
-                message_placeholder.markdown(response_content)
+            
+            # Add a spinner while loading
+            with st.spinner("Archon is thinking..."):
+                # Run the async generator to fetch responses
+                async for chunk in run_agent_with_streaming(user_input):
+                    response_content += chunk
+                    # Update the placeholder with the current response content
+                    message_placeholder.markdown(response_content)
         
         st.session_state.messages.append({"type": "ai", "content": response_content})

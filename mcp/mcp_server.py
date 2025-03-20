@@ -84,6 +84,11 @@ async def run_agent(thread_id: str, user_input: str) -> str:
     Only use this tool after you have called create_thread in this conversation to get a unique thread ID.
     If you already created a thread ID in this conversation, do not create another one. Reuse the same ID.
     After you receive the code from Archon, always implement it into the codebase unless asked not to.
+
+    After using this tool and implementing the code it gave back, ask the user if they want you to refine the agent
+    autonomously (they can just say 'refine') or they can just give feedback and you'll improve the agent that way.
+
+    If they want to refine the agent, just give 'refine' for user_input.
     
     Args:
         thread_id: The conversation thread ID

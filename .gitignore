@@ -5,7 +5,7 @@ venv
 .langgraph_api
 
 # Files
-.env
 .env.temp
-.env.test
 env_vars.json
+config.bat
+node_modules
